@@ -1,11 +1,11 @@
-## Introduction to Gepard
+#### Introduction to Gepard
 Developing test automation code is software development. Gepard is a test automation tool that provides basic functionality (parallel execution, multi-dimensional data driven approach, report logging) that is essential and must have parts of all test automation tasks. It is extendable to any kind of purpose, form Unit level test to final Acceptance test, regardless the system under test, that can be a simple service, a powerful web application, or a native application.
 
 This page is to collect all Gepard related information that is necessary for developing and using Gepard.
 - **Gepard Framework Development Page** - Wiki page for persons actively contributing in Gepard development / improvement
 - **Gepard Framework User Page** - Wiki page for projects those use Gepard for test automation
 
-## History
+#### History
 The tool was created in 2004 and used within a single project. Contains 2 parts: the core and the project specific extension. The core part is separated to several modules that supports specific test purposes, like: selenium-old (obsolete, won't be used in the future), android test. There is a special module named "examples" that shows several example test case implementations.
 
 The core was very powerful that time, was possible to extend and use it with httpunit and htmlunit. A "wapunit"  extension was created too - at the time when WAP was a promising Mobile protocol... Gepard was used for component level tests (Cactus) as well. Later it was used in another project, then swingunit extension was added. That time the core was finalized and become frozen. Then the tool was forgotten and kept in hybernated status till 2008. On a new project there was a need to replace the existing test automation approach and framework (Ruby + Watir) that was not performing well. After a little spike/investigation and a successful demo, Gepard was selected.
