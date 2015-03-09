@@ -1,0 +1,66 @@
+## Introduction
+
+Gepard is a JUnit based test automation framework focusing on giving easy background for Test Automation engineers, those can focus on writing the test cases instead of focusing on how to do data driven things, how to deal with parallel test executions, how to deal with user readable reports etc. 
+
+Therefore this tool let you focus on test case writing.
+
+## Features
+Gepard has several modules, the main modules are:
+- gepard-core - the core of the framework
+- gepard-examples - contains several sample test cases
+
+**gepard-core supports:**
+- POP3 messaging to distribute the test summary reports immediately after execution
+- powerfull logging facility
+- multi-threaded test execution
+- multi-dimensional data-driven tests
+- easy way of selecting desired testcase sets to run
+- generates the necessary config file to re-run failed test cases - if necessary
+- gradle support for compiling and running tests
+- generates sophisticated test report in html, xml, csv and plain text format
+- easily can be intergated to any CI/CT/CD environments
+
+**gepard-examples supports:**
+- example test cases those can be executed out of the box
+
+Modules under construction:
+*   gepard-gherkin module:
+    *   This module is under construction - cannot be used nor. The aim is to provide extension module to Gepard and offer to use functional tests and BDD tests in the same framework (seem both JBehave and Cucumber test will be available). 
+*   gepard-android module:
+    *   This module is under construction - cannot be used. The aim is to provide extension module to Gepard that integrates Appium framework.
+
+#### Requirements
+
+Gepard requires Java Jdk 1.7 properly installed - nothing else. The tool is platform independent - as Java is. Executed on several Windows, Linux, and even on Sun Solaris.
+
+#### Library dependencies
+
+The tool use several external 3rd party libraries. During the build, such jars will be downloaded to your machine and will be used. 
+
+#### Basic Intro Steps
+
+Gepard has a `gepard-project-template.zip` that contains a minimum runnable folder, that can be used as start of a test projects based on Gepard.
+
+Just get it, unzip it somewhere, and execute `gradlew.bat run` (or ./gradlew run on Linux) to execute the single built-in script initially. After the successful run, you may open the results in folder `build/gepard-result`, opening `index.html` in `html` folder is recommended.
+
+After calling the **clean** target, you may even check into your repository, as starting point of your project. 
+
+**Have fun!**
+
+#### How to configure a test project
+
+There are two main configuration file for Gepard:
+
+-  **testprj.properties** file, see details here: [Gepard Configuration - testprj.properties]
+-  **testlist.txt** file, see details here: [Gepard Configuration - Test List]
+
+#### Debug a Remote Java Application 
+Remote Java debugging can be configured to listen to a specified socket which is opened by a running VM (default is 8000, see Connection properties Host/Port settings under Debug/Remote Java Application, in case of Eclipse). To configure remote debugging the empty default value of the jvm.arguments property should be overridden:
+
+`-Xdebug -Xnoagent -Xrunjdwp:transport=dt_socket,server=y,address=8000,suspend=n`
+
+The address defines the port the JVM opens and your debugger application can listen to. It means that after setting some breakpoints in your debugger application and launching the tests, you can connect the debugger to the running VM.
+
+#### Example Tests
+
+Just get **gepard-examples** src package, that contains many Test Class examples.
