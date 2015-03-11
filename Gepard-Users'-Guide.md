@@ -52,7 +52,7 @@ After calling the **clean** target, you may even check into your repository, as 
 There are two main configuration file for Gepard:
 
 -  **testprj.properties** file, see details here: [Gepard Configuration - testprj.properties](https://github.com/epam/Gepard/wiki/Test,-Configuration---testprj.properties)
--  **testlist.txt** file, see details here: [Gepard Configuration - Test List](https://github.com/epam/Gepard/wiki/Test,-Configuration,-testlist.txt)
+-  **testlist.txt** file, see details here: [Gepard Configuration - testlist.txt](https://github.com/epam/Gepard/wiki/Test,-Configuration,-testlist.txt)
 
 #### Debug a Remote Java Application 
 Remote Java debugging can be configured to listen to a specified socket which is opened by a running VM (default is 8000, see Connection properties Host/Port settings under Debug/Remote Java Application, in case of Eclipse). To configure remote debugging the empty default value of the jvm.arguments property should be overridden:
