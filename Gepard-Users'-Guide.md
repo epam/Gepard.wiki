@@ -54,6 +54,17 @@ There are two main configuration file for Gepard:
 -  **testprj.properties** file, see details here: [Gepard Configuration - testprj.properties](https://github.com/epam/Gepard/wiki/Test,-Configuration---testprj.properties)
 -  **testlist.txt** file, see details here: [Gepard Configuration - testlist.txt](https://github.com/epam/Gepard/wiki/Test,-Configuration,-testlist.txt)
 
+#### Writing Tests
+The first thing is to get familiar with how to write [basic tests](https://github.com/epam/Gepard/wiki/Test,-How-to-Write-a-Test-Case-Set-=-Test-Class%3F), and later, get familiar on how to write [data driven tests](https://github.com/epam/Gepard/wiki/Test,-Creating-and-Using-Data-Driven-Tests).
+
+It is also recommended to get familiar with:
+- [The suggested Naming Conventions](https://github.com/epam/Gepard/wiki/Test,-Naming-Convention)
+- [The suggested Coding Conventions for a Web application](https://github.com/epam/Gepard/wiki/Test,-UI-Code-Convention-for-Web-Applications)
+- [How Exceptions (Test failures) should be handled](https://github.com/epam/Gepard/wiki/Test,-Exception-Handling)
+- [Timeouts in Gepard](https://github.com/epam/Gepard/wiki/Test,-Timeout-Handling)
+- [How to set-up a CI environment and run the tests in such environment](https://github.com/epam/Gepard/wiki/Test,-Setting-up-CI)
+- [How HTML test reports can be customized (for experts only!)](https://github.com/epam/Gepard/wiki/Test,-Customizing-HTML-reports)
+
 #### Debug a Remote Java Application 
 Remote Java debugging can be configured to listen to a specified socket which is opened by a running VM (default is 8000, see Connection properties Host/Port settings under Debug/Remote Java Application, in case of Eclipse). To configure remote debugging the empty default value of the jvm.arguments property should be overridden:
 
