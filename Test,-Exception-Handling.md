@@ -1,4 +1,5 @@
-## Please follow these Exception handling rules, it is applicable on test automation code that is using Gepard.
+Please follow these Exception handling rules, it is applicable on test automation code that is using Gepard.
+
 
 **Avoid catching "super" exceptions, like this:**
 
