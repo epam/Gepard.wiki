@@ -14,95 +14,83 @@ Any property defined in a property file or the build script can be overridden wi
   <tbody>
     <tr>
       <th>Property Name</th>
-      <th>Default Value</th>
       <th>Meaning</th>
+      <th>Default Value</th>
     </tr>
     <tr>
       <td>gepard.threads</td>
-      <td>1</td>
       <td>How many threads should be used in parallel to execute the tests. Such number depends on the available hardware capabilities and nature of the tests. Like in case you use Selenium Grid, it is not recommended to use more threads than test heads you have in a grid.</td>
+      <td>1</td>
     </tr>
     <tr>
       <td>gepard.basefolder</td>
-      <td>.</td>
       <td>
         The root directory of your test project.
       </td>
+      <td>.</td>
     </tr>
     <tr>
       <td colspan="1">gepard.datadriven.pathbase</td>
-      <td colspan="1">${gepard.basefolder}/src/main/java</td>
       <td colspan="1">This folder will be used by Gepard when in case of data-driven tests, Gepard searches for the data (csv or txt) files.</td>
+      <td colspan="1">${gepard.basefolder}/src/main/java</td>
     </tr>
     <tr>
       <td colspan="1">gepard.datadriven.columnsplitter</td>
-      <td colspan="1">%</td>
       <td colspan="1">Specifies the character Gepard will use to separate the data in a data txt file.</td>
+      <td colspan="1">%</td>
     </tr>
     <tr>
       <td colspan="1">gepard.datadriven.feeder.class</td>
-      <td colspan="1">FakeDataFeeder</td>
       <td colspan="1">Specifies the default Data Feeder class, in case only feeder parameter exists, and the parameter is not number. (See "Test Data Feeders" about the Feeders.) Note: In case there is no feeder class specified, but the feeder parameter is a number, then the <b>SimpleMultiplierDataFeeder</b> will be applied.</td>
+      <td colspan="1">FakeDataFeeder</td>
     </tr>
     <tr>
       <td colspan="1">
-
 gepard.test.resource.path
-
-      </td>
-      <td colspan="1">
-
-${gepard.basefolder}/build/resources/main
-
       </td>
       <td colspan="1">Path to project resource files.</td>
+      <td colspan="1">
+${gepard.basefolder}/build/resources/main
+      </td>
     </tr>
     <tr>
       <td colspan="1">
-
 gepard.testlist.file
-
-      </td>
-      <td colspan="1">
-
-${gepard.test.resource.path}/testlist.txt
-
       </td>
       <td colspan="1">
         <b>Main test list file. This specifies the test cases to be executed.</b></td>
+      <td colspan="1">
+${gepard.test.resource.path}/testlist.txt
+      </td>
     </tr>
     <tr>
       <td colspan="1">gepard.public.enabled</td>
-      <td colspan="1">false</td>
       <td colspan="1">It is possible to give proper link in mail notifications to the stored HTML (or other) reports. Set this to true, if the next two parameter is properly configured and you would like to use this link in the result mails.</td>
+      <td colspan="1">false</td>
     </tr>
     <tr>
       <td colspan="1">gepard.public.path</td>
-      <td colspan="1"> </td>
       <td colspan="1">Path to the place where the test results are stored. Will be used only if the above parameter is true, and only as part of the link in the result mail.</td>
+      <td colspan="1"> </td>
     </tr>
     <tr>
       <td colspan="1">gepard.public.result</td>
-      <td colspan="1"> </td>
       <td colspan="1">Second part of the path to the place where the test results are stored. Will be used only if the above parameter is true, and only as part of the link in the result mail.</td>
+      <td colspan="1"> </td>
     </tr>
     <tr>
       <td colspan="1">gepard.test.timeout</td>
-      <td colspan="1">200</td>
       <td colspan="1">Default Test Case execution timeout, in seconds.</td>
+      <td colspan="1">200</td>
     </tr>
     <tr>
       <td colspan="1">
-
 application-under-test.version
-
-      </td>
-      <td colspan="1">
-
-&lt;undetected&gt;
-
       </td>
       <td colspan="1">Identifies the version of the tested application/component. Will be presented in the HTML test reports and mails.</td>
+      <td colspan="1">
+&lt;undetected&gt;
+      </td>
     </tr>
   </tbody>
 </table>
