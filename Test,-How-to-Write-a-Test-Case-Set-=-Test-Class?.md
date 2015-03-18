@@ -10,7 +10,7 @@ There is a sample Test Class that can be used as it is:  **_com.epam.gepard.gene
 
 In this section we explain by examples what programmers should pay attention to when they're writing (non data-driven) Gepard tests.
 
-Note: If you plan to use data driven tests, it is better to follow the sample provided for Data Driven Test Cases. 
+Note: If you plan to use data driven tests, it is better to follow the sample provided for [Data Driven Test Cases](https://github.com/epam/Gepard/wiki/Test,-Creating-and-Using-Data-Driven-Tests). 
 
 ```
 // Typical import declarations needed for a test
@@ -24,9 +24,9 @@ import com.epam.gepard.annotations.TestClass;
 public class SampleTest extends OtherTestCase {
 
     // This is a normal test method. The method name always begins with 'test', 
-    // it's public, void and throws Exception. See JUnit documentation for more
+    // it's public, and has no return value. See JUnit documentation for more
     // about test methods.
-    public void testSomethingBasicThing() throws Exception {
+    public void testSomethingBasicThing() {
         // ... method body
         }
 
