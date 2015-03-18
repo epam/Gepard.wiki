@@ -41,7 +41,7 @@ Any property defined in a property file or the build script can be overridden wi
     </tr>
     <tr>
       <td colspan="1">gepard.datadriven.feeder.class</td>
-      <td colspan="1">Specifies the default Data Feeder class, in case only feeder parameter exists, and the parameter is not number. (See [Test Data Feeders](https://github.com/epam/Gepard/wiki/Test,-Data-Feeders) about the Feeders.) Note: In case there is no feeder class specified, but the feeder parameter is a number, then the <b>SimpleMultiplierDataFeeder</b> will be applied.</td>
+      <td colspan="1">Specifies the default Data Feeder class, in case only feeder parameter exists, and the parameter is not number. (See <a href="https://github.com/epam/Gepard/wiki/Test,-Data-Feeders">Test data Feeders</a> about the Feeders.) Note: In case there is no feeder class specified, but the feeder parameter is a number, then the <b>SimpleMultiplierDataFeeder</b> will be applied.</td>
       <td colspan="1">FakeDataFeeder</td>
     </tr>
     <tr>
