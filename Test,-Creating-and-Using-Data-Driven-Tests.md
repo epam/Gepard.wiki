@@ -90,4 +90,4 @@ A: in the data file, move the Nth data row to the top + set number of runs to 1 
 
 Q: Is that all about Gepard's data driven capabilities?
 
-A: NOT. Data driven capabilities of Gepard is much more than specified here, so continue with figuring our what is the TestParameter annotation, and what are the Feeder classes, and what kind of further possibilities you have in testlist.txt.
+A: NOT. Data driven capabilities of Gepard is much more than specified here, so continue with figuring our what is the TestParameter annotation, and what are the [Feeder classes](https://github.com/epam/Gepard/wiki/Test,-Data-Feeders), and what kind of further possibilities you have in [testlist.txt](https://github.com/epam/Gepard/wiki/Test,-Configuration,-testlist.txt).
