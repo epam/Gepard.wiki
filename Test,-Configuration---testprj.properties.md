@@ -102,7 +102,8 @@ There are other config parameters, those are not really important ones, and usua
 In any of these property file you have to specify a "test inspector" subsystem. It is worthy to collect test results in structures. The structure depends on the implementation of this subsystem. You have to assign to the _gepard.inspector.testfactory_ property the name of the subsystem that you would like to apply. For example:
 
   `gepard.inspector.testfactory=com.epam.gepard.inspector.dummy.DummyFactory`
-   There are three subsystem implemented currently:
+   
+There are three subsystem implemented currently:
 
 <table>
   <tbody>
