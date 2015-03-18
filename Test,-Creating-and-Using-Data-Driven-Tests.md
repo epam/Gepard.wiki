@@ -8,8 +8,6 @@ import com.epam.gepard.generic.OtherTestCase;
 /**
  * Sample test on how to use CSV based data driven test.
  * See the preferred and suggested use of data parameters below.
- *
- * @author Tamas_Kohegyi
  */
 @TestClass(id = "DEMO-2", name = "Data Driven Test Sample - CSV")
 public class DataDrivenSampleTestCSVTestParameterTest extends OtherTestCase {
