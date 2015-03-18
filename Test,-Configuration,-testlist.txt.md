@@ -1,6 +1,6 @@
 #### AllTestRunner
 
-The main class is the `com.epam.gepard.AllTestRunner` java class. AllTestRunner starts a recursive search starting from the project’s source directory, and collects test classes. Then the tests are run one at a time, logs are generated, results are counted etc.
+The main class is the `com.epam.gepard.AllTestRunner` java class. AllTestRunner loads the tests specified in testlist.txt (see below). Then the tests are run, logs are generated, results are counted etc.
 
 #### testlist.txt
 
