@@ -10,17 +10,15 @@ The Name format is a free text to describe the purpose of the TC in short format
 - **TEST_SCRIPT_ID** - Set it as Test Script Group ID of the implemented TC (grouping is up-to-you)
 - **TEST_SCRIPT_NAME** - Set it as Test Script Name 
 
-**Note1:** If you implement more than one TC into a single Test Class, be sure, that all of the implemented TCs has the same <TestSet> value. If it is not true, then your implementation is wrong (and the class should be split).
-
-**Note2:*** Also, Gepard's data driven test approach means that all test methods within a test class will use the same test data. If the test methods need to use not the same test data, then your implementation is wrong (and the class should be split).  
+**Note:** Gepard's data driven test approach means that all test methods within a test class will use the same set of test data. If the test methods need to use not the same set of test data, then your implementation is wrong (and the class should be split).  
 
 Sample: 
 - TC Name in your test management system: _Basic Sign In_ 
 - Test Class Name: _BasicSignInTest.java_ 
-- TEST_SCRIPT_ID = _"AccountHandling"_   (Assuming that in yout test management system this cimilar TCs are grouped into this group)
+- TEST_SCRIPT_ID = _"AccountHandling"_   (Assuming that in your test management system the similar TCs are grouped into this group)
 - TEST_SCRIPT_NAME = _"Basic Sign In"_
 
-Note: If you implement more than one TC into a single Test Class, the set this value to the Test Class name, but in a more readable format, sample: TClass: _UserAccountMainFlowsTest.java_ then the _TEST_SCRIPT_NAME = "User Account Main Flows"_
+Note: If you implement more than one TC into a single Test Class, then set this value to the Test Class name, but in a more readable format, sample: TClass: _UserAccountMainFlowsTest.java_ then the _TEST_SCRIPT_NAME = "User Account Main Flows"_
 
 #### Test Method names within the Test Class
 
