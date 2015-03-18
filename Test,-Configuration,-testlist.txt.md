@@ -57,8 +57,8 @@ The **classdatafeeder** part may be very complex, as the following possibilities
 During parallel test execution, the following rules are applied:
 - within a single Test Class, if there are more than one test method in a test class, all test methods executed in serial way
 - in case no blocker string present, that means the test class can be executed in parallel with any other test classes (including itself)
-- in case a blocker string preset., the Test Classes those marked with the same blocker string, executed is serial mode
-- in case there is a "*" at the end of a marker string, that means cannot be executed in parallel with other test cases marked with the same blocker string, but can be executed in parallel to itself.
+- in case a blocker string present, the Test Classes those marked with the same blocker string, executed in serial mode
+- in case there is a "*" at the end of a blocker string, that means it cannot be executed in parallel with other test cases marked with the same blocker string, but can be executed in parallel to itself.
 
 #### Filters
 
