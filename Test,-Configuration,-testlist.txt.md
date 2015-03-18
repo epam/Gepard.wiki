@@ -45,12 +45,12 @@ com.epam.gepard.examples.core.datadriven.DataDrivenSampleTestCSV,SimpleMultiplie
 The **classdatafeeder** part may be very complex, as the following possibilities are all accepted:
 
 - param - if param is a number, use SimpleMultiplierFeeder class is used as Feeder class
-- feederdescriptor - feeder descriptor describes the used feeder classes, the used parameters and may chaing to the next feeder descriptor, so the following possibilities we have:
+- feederdescriptor - feeder descriptor describes the used feeder classes, the used parameters and may chain to the next feeder descriptor, so the following possibilities we have:
     - feederclass - like: `FakeDataFeeder`
     - feederclass:param - like: `SingleRowSelectorDataFeeder:2`
     - feederclass:param@feederdescriptor - like: `SimpleMultiplierDataFeeder:11@SingleRowSelectorDataFeeder:2`
-    - feederclass@feederdescriptor - like: `FakeDataFeeder:SingleRowSelectorDataFeeder:2` 
-    - :param  //with default feeder class, specified in _gepard.datadriven.feeder.class_ property of _testprj.properties_ file
+    - feederclass@feederdescriptor - like: `FakeDataFeeder@SingleRowSelectorDataFeeder:2` 
+    - :param  //uses the default feeder class, specified in _gepard.datadriven.feeder.class_ property of _testprj.properties_ file, with the given parameter
 
 **Blocker String**
 
