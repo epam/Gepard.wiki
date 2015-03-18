@@ -87,7 +87,7 @@ ${gepard.test.resource.path}/testlist.txt
       <td colspan="1">
 application-under-test.version
       </td>
-      <td colspan="1">Identifies the version of the tested application/component. Will be presented in the HTML test reports and mails.</td>
+      <td colspan="1">Identifies the version of the tested application/component. Will be presented in the HTML test reports and mails. It is suggested to be detected and set during the test run, by a dedicated test case.</td>
       <td colspan="1">
 &lt;undetected&gt;
       </td>
