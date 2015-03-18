@@ -1,6 +1,6 @@
 ## Arranging tests to be executed
 It is recommended to create testlists to be used for different purposes, like
-- testlists for components
+- testlists for components/functional areas
 - testlists for smoke tests
 - testlists for regression tests on different test environments
 
