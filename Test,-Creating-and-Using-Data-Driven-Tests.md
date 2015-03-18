@@ -50,7 +50,7 @@ Do **NOT** change it.
 
 **2.** Gepard will search for &lt;classname&gt;.txt file next to the classfile. If txt file is not found, tries to search for a &lt;classname&gt;.csv file.</span>
 
-    **This means you may use either TXT or CSV data files.**
+**This means you may use either TXT or CSV data files.**
 
 In the data file <span>put one row for a Test Class run, and as many parameter in a row as necessary.
 
