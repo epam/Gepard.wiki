@@ -1,5 +1,5 @@
 #### Introduction to Gepard
-Developing test automation code is software development. Gepard is a test automation tool that provides basic functionality (parallel execution, multi-dimensional data driven approach, report logging) that is essential and must have parts of all test automation tasks. It is extendable to any kind of purpose, form Unit level test to final Acceptance test, regardless the system under test, that can be a simple service, a powerful web application, or a native application.
+Developing test automation code is software development. Gepard is a test automation tool that provides basic functionality (parallel execution, multi-dimensional data driven approach, report logging) that is essential and must have parts of all test automation tasks. It is extendable to any kind of purpose, form Unit level test to final Acceptance test level, regardless the product under test, that can be a simple service, a powerful web application, or a native application.
 
 This page is to collect all Gepard related information that is necessary for developing and using Gepard.
 - [Gepard - Framework Developers' Guide](https://github.com/epam/Gepard/wiki/Gepard-Developers'-Guide) - Wiki page for persons actively contributing in Gepard development / improvement
