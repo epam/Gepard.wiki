@@ -65,13 +65,13 @@ It is also recommended to get familiar with:
 - [How to set-up a CI environment and run the tests in such environment](https://github.com/epam/Gepard/wiki/Test,-Setting-up-CI)
 - [How HTML test reports can be customized (for experts only!)](https://github.com/epam/Gepard/wiki/Test,-Customizing-HTML-reports)
 
+#### Example Tests
+
+Just get **gepard-examples** src package, that contains many Test Class examples.
+
 #### Debug a Remote Java Application 
 Remote Java debugging can be configured to listen to a specified socket which is opened by a running VM (default is 8000, see Connection properties Host/Port settings under Debug/Remote Java Application, in case of Eclipse). To configure remote debugging the empty default value of the jvm.arguments property should be overridden:
 
 `-Xdebug -Xnoagent -Xrunjdwp:transport=dt_socket,server=y,address=8000,suspend=n`
 
 The address defines the port the JVM opens and your debugger application can listen to. It means that after setting some breakpoints in your debugger application and launching the tests, you can connect the debugger to the running VM.
-
-#### Example Tests
-
-Just get **gepard-examples** src package, that contains many Test Class examples.
