@@ -25,7 +25,35 @@ It can be
 - any other string, which is a key of a global (environment) property, eg.: `feeders.example1=com/epam/feeders/ExampleFeerder.csv`
 
 **2. sub-parameter: Row number to load**
-TBC...
+All rows will be loaded if missing.
+
+**3. sub-parameter: Labels** Only rows labeled with this string will be loaded. Labels relations can be AND (&) or OR (;)
+Examples:
+- All rows which have L1 or L2 labels: L1;L2
+- All rows which have L1 and L2 labels: L1&L2
+- All rows which have L1 and L2 labels or L3 and L4 labels: L1&L2;L3&L4 
+
+**4. sub-parameter: Load type** Values are: 'SEQUENTIAL', 'RANDOM', 'MERGE' where
+- SEQUENTIAL - loads feeder rows sequentially (default if missing)
+- RANDOM - loads feeder rows randomly
+- MERGE - loads all the feeder rows that are matching with the defined labels and merge them field by field using a comma separator. Can be useful in cases when simple values need to be combined and passed to a single test case. 
+
+**Feeder relations**
+Two or more feeders for a single test can be joined with a relational sign. Valid signs are: +, x
+Signs must be placed among feeders. A feeder will be associated with a sign on its left. The first feeder must not have a sign.
+- '+': joins one row from the right hand feeder sequentially (in RANDOM case rows are shuffled before join) with the next row from the left hand feeder
+- 'x': multiplies the rows in the left hand feeder then applies '+'.
+
+Example for a complex LabelBasedDataFeeder usage: `[]+[feeders.ONE:3:LABEL1]x[feeders.TWO:::RANDOM]`
+
+**Data files:** Prefer to use CSV data files, where:
+- The first row is the header.
+- Header's 1. column must be 'LABEL'
+- CSV must contain at least a LABEL and a value column.
+- You can insert an optional 'DESCRIPTION' column anywhere after 'LABEL'. Mixing multiple feeders will have a name generation mixing these columns.
+- Other header column names should reflect test parameter variable names from the test script. E.g. "userName" column for a @TestParam String "userName" variable. Otherwise the variable should be binded to a column with the TestParam's id parameter, like: @TestParam(id = "USERNAME") String userName, if the column name is "USERNAME".
+Any other row can be commented with '//' or '#' on the beginning of the line.
+All other non commented rows are data rows. Cell values should be quoted ("value1") and separated with commas ("value1","value2").
 
 #### FakeDataFeeder
 
