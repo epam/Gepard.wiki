@@ -17,11 +17,12 @@ Gradle is used as build tool.
 *   jacoco/sonar -> run Java Code Coverage, and Sonar evaluations
 *   run -> **executing tests**
 
-## How to setup client environment
+## How to setup Development Environment
 
 #### Prerequisites
 
-*   Installed JDK 1.7.*
+*   Installed JDK 1.7.* 
+*   Installed lombok.jar (version 1.16.2)
 *   Installed IntelliJ IDE (V14.x recommended), with git, gradle, gherkin, checkstyle plugins
 *   Installed [git](http://git-scm.com/downloads)
 *   Optional for git: TortoiseGit
