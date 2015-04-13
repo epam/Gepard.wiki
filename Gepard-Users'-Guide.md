@@ -24,8 +24,10 @@ Gepard has several modules, the main modules are:
 - example test cases those can be executed out of the box
 
 Modules under construction:
-*   gepard-gherkin module:
-    *   This module is under construction - The aim is to provide extension module to Gepard and offer to use functional tests and BDD tests in the same framework. JBehave part can be used in experimental mode, seems Cucumber tests will be available soon. 
+*   gepard-gherkin-jbehave and gepard-gherkin-cucumber modules:
+    *   These modules are under construction - The aim is to provide extension module to Gepard and offer to use functional tests and BDD tests in the same framework. Both JBehave and Cucumber modules can be used in experimental mode already. 
+*   gepard-selenium module:
+    *   This module is under construction. The aim is to provide extension module to Gepard that integrates Selenium (WebDriver).
 *   gepard-android module:
     *   This module is under construction - cannot be used. The aim is to provide extension module to Gepard that integrates Appium framework.
 
@@ -51,7 +53,7 @@ After calling the **clean** target, you may even check into your repository, as 
 
 There are two main configuration file for Gepard:
 
--  **testprj.properties** file, see details here: [Gepard Configuration - testprj.properties](https://github.com/epam/Gepard/wiki/Test,-Configuration---testprj.properties)
+-  **gepard.properties** file, see details here: [Gepard Configuration - testprj.properties](https://github.com/epam/Gepard/wiki/Test,-Configuration---testprj.properties)
 -  **testlist.txt** file, see details here: [Gepard Configuration - testlist.txt](https://github.com/epam/Gepard/wiki/Test,-Configuration,-testlist.txt)
 
 #### Writing Tests
