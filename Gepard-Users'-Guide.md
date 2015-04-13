@@ -53,7 +53,7 @@ After calling the **clean** target, you may even check into your repository, as 
 
 There are two main configuration file for Gepard:
 
--  **gepard.properties** file, see details here: [Gepard Configuration - testprj.properties](https://github.com/epam/Gepard/wiki/Test,-Configuration---testprj.properties)
+-  **gepard.properties** file, see details here: [Gepard Configuration - gepard.properties](https://github.com/epam/Gepard/wiki/Test,-Configuration---gepard.properties)
 -  **testlist.txt** file, see details here: [Gepard Configuration - testlist.txt](https://github.com/epam/Gepard/wiki/Test,-Configuration,-testlist.txt)
 
 #### Writing Tests
