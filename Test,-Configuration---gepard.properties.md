@@ -1,6 +1,6 @@
-**Testprj.properties** file is stored usually in folder `src/main/resources`. Add all necessary (general, like the testprj.properties, and any other project specific properties) as arguments for Gepard. 
+**gepard.properties** file is stored usually in folder `src/main/resources`. Add all necessary (general, like the gepard.properties, and any other project specific properties) as arguments for Gepard. 
 
-When Gepard starts, it loads the properties file given as program arguments. See `build.gradle` how `testprj.properties` file is passed to Gepard.
+When Gepard starts, it loads the properties file given as program arguments. See `build.gradle` how `gepard.properties` file is passed to Gepard.
 
 There is no restriction on the properties defined in these files, except that they must not begin with „gepard” because this word is reserved for the framework’s own properties and ensure future extensibility.
 
@@ -42,7 +42,7 @@ Any property defined in a property file or the build script can be overridden wi
     <tr>
       <td colspan="1">gepard.datadriven.feeder.class</td>
       <td colspan="1">Specifies the default Data Feeder class, in case only feeder parameter exists, and the parameter is not number. (See <a href="https://github.com/epam/Gepard/wiki/Test,-Data-Feeders">Test Data Feeders</a> about the Feeders.) Note: In case there is no feeder class specified, but the feeder parameter is a number, then the <b>SimpleMultiplierDataFeeder</b> will be applied.</td>
-      <td colspan="1">FakeDataFeeder</td>
+      <td colspan="1">LabelBasedDataFeeder</td>
     </tr>
     <tr>
       <td colspan="1">
@@ -85,9 +85,9 @@ ${gepard.test.resource.path}/testlist.txt
     </tr>
     <tr>
       <td colspan="1">
-application-under-test.version
+system-under-test.version
       </td>
-      <td colspan="1">Identifies the version of the tested application/component. Will be presented in the HTML test reports and mails. It is suggested to be detected and set during the test run, by a dedicated test case.</td>
+      <td colspan="1">Identifies the version of the tested system/application/component. Will be presented in the HTML test reports and mails. It is suggested to be detected and set during the test run, by a dedicated test case.</td>
       <td colspan="1">
 &lt;undetected&gt;
       </td>
@@ -96,6 +96,54 @@ application-under-test.version
 </table>
 
 There are other config parameters, those are not really important ones, and usually don't require changing. Of course if you want to change it, you may, their names are descriptive ones.
+
+#### Test Environment properties
+Two property file is in use to set up test environment related properties:
+```
+default.properties
+environment.properties
+```
+In `default.properties`, the main properties are:
+<table>
+  <tbody>
+    <tr>
+      <th>Property Name</th>
+      <th>Meaning</th>
+      <th>Default Value</th>
+    </tr>
+    <tr>
+      <td colspan="1">
+TEID
+      </td>
+      <td colspan="1">Identifies the Test Environment ID (TEID). Used to select the right (environment specific) properties from `environment.properties` file.</td>
+      <td colspan="1">
+LOCAL
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+system-under-test.version
+      </td>
+      <td colspan="1">Identifies the version of the tested system/application/component. Will be presented in the HTML test reports and mails. It is suggested to be detected and set during the test run, by a dedicated test case.</td>
+      <td colspan="1">
+Unknown
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+In `environment.properties`, use property names in the following format: `env.<TEID>.xxxx`. Be aware that  `env.default` should conatin default values.
+
+Example:
+```
+# default values
+env.default.url=http://i.should.test.it.com
+env.default.browser=*firefox
+
+# LOCAL environment
+env.LOCAL.url=http://localhost
+```
+From the example above, the value of `env.LOCAL.browser` should be considered as `*firefox`.
 
 #### Test Inspector Subsystem (Obsolete, always the DummyFactory is in use)
 
