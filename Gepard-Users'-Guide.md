@@ -51,6 +51,12 @@ After calling the **clean** target, you may even check into your repository, as 
 
 #### How to configure a test project
 
+First of all, you need to change the `settings.gradle` and set the gradle project name properly.
+```
+rootProject.name = 'put-your-test-project-name-here'
+```
+After this you can load the gradle project (by loading the `build.gradle` file) into your favorite IDE.
+ 
 There are two main configuration file for Gepard:
 
 -  **gepard.properties** file, see details here: [Gepard Configuration - gepard.properties](https://github.com/epam/Gepard/wiki/Test,-Configuration---gepard.properties)
