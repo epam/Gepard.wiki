@@ -98,9 +98,10 @@ system-under-test.version
 There are other config parameters, those are not really important ones, and usually don't require changing. Of course if you want to change it, you may, their names are descriptive ones.
 
 #### Test Environment properties
-Two property file is in use to set up test environment related properties:
+Three property file is in use to set up test environment related properties:
 ```
 default.properties
+selenium.properties
 environment.properties
 ```
 In `default.properties`, the main properties are:
@@ -132,7 +133,7 @@ Unknown
   </tbody>
 </table>
 
-In `environment.properties`, use property names in the following format: `env.<TEID>.xxxx`. Be aware that  `env.default` should conatin default values.
+In `environment.properties`, use property names in the following format: `env.<TEID>.xxxx`. Be aware that  `env.default` should contain default values.
 
 Example:
 ```
@@ -144,6 +145,8 @@ env.default.browser=*firefox
 env.LOCAL.url=http://localhost
 ```
 From the example above, the value of `env.LOCAL.browser` should be considered as `*firefox`.
+
+In `selenium.properties` you may find basic selenium related properties, like identifying the host and port of the Selenium server. If you don't use Selenium for your tests, of course you don't need this file (if you remove this, don't forget to remove it from `gradle.build` file too).
 
 #### Test Inspector Subsystem (Obsolete, always the DummyFactory is in use)
 
