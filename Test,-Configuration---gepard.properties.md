@@ -20,7 +20,7 @@ Any property defined in a property file or the build script can be overridden wi
     <tr>
       <td>gepard.threads</td>
       <td>How many threads should be used in parallel to execute the tests. Such number depends on the available hardware capabilities and nature of the tests. Like in case you use Selenium Grid, it is not recommended to use more threads than test heads you have in a grid.</td>
-      <td>1</td>
+      <td>10</td>
     </tr>
     <tr>
       <td>gepard.basefolder</td>
