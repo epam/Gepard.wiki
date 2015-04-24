@@ -24,9 +24,9 @@ Gepard has several modules, the main modules are:
 - example test cases those can be executed out of the box
 
 Modules under construction:
-*   gepard-gherkin-jbehave and gepard-gherkin-cucumber modules:
+*   **gepard-gherkin-jbehave** and **gepard-gherkin-cucumber** modules:
     *   These modules are under construction - The aim is to provide extension module to Gepard and offer to use functional tests and BDD tests in the same framework. Both JBehave and Cucumber modules can be used in experimental mode already. 
-*   gepard-selenium module:
+*   **gepard-selenium** module:
     *   This module is under construction. The aim is to provide extension module to Gepard that integrates Selenium (WebDriver).
 *   gepard-android module:
     *   This module is under construction - cannot be used. The aim is to provide extension module to Gepard that integrates Appium framework.
