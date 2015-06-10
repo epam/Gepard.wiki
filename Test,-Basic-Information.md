@@ -173,7 +173,7 @@ TestClass annotation parameters:
 *   id - holds a unique identifier for the test.
 *   name - hold a short description about the test.
 
-Test method name should start with 'test'.
+Test method name should start with 'test', or should be annotated with @org.junit.Test annotation.
 
 ## Test Parameters
 
