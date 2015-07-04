@@ -1,33 +1,28 @@
 In this section we explain by examples what programmers should pay attention to when they're writing data-driven Gepard tests.
 
 ```
+// Typical import declarations needed for a test
 import com.epam.gepard.annotations.TestClass;
-import com.epam.gepard.annotations.TestParameter;
-import com.epam.gepard.generic.OtherTestCase;
+import com.epam.gepard.generic.GepardTestClass;
+import org.junit.Test;
 
-/**
- * Sample test on how to use CSV based data driven test.
- * See the preferred and suggested use of data parameters below.
- */
-@TestClass(id = "DEMO-2", name = "Data Driven Test Sample - CSV")
-public class DataDrivenSampleTestCSVTestParameterTest extends OtherTestCase {
+import static org.junit.Assert.assertTrue; 
 
-    @TestParameter(id = "ID")
-    private String tcRun;
-    @TestParameter(id = "PART1")
-    private String tcText;
-    @TestParameter(id = "PART2")
-    private String tcAssertText;
+@TestClass(id = "DEMO-2", name = "Data Driven Test Sample - CSV - Recommended DD approach")
+public class DataDrivenSampleTestCSVTestParameterTest implements GepardTestClass {
+
+    private String tcRun = getDataDrivenTestParameter("ID");
+    private String tcText = getDataDrivenTestParameter("PART1");
+    private String tcAssertText = getDataDrivenTestParameter("PART2");
 
     /**
      * Sample test method, lists all the available data, and passes only if the 3. parameter is 'WILLFAIL'.
      *
-     * @throws Exception in case of failure
      */
-    public void testDoUseData() throws Exception {
-        logStep("Test if we can use the params:");
+    public void testDoUseData() {
+        logStep("Test if we can use the params...");
         logEvent("Param 1:" + tcRun + ", Param 2:" + tcText + ", Param 3:" + tcAssertText);
-        logStep("Test fails, if Param 2 is 'WILLFAIL'");
+        logStep("Test fails, if Param 3 is 'WILLFAIL'");
         assertTrue("This need to be failed.", tcAssertText.compareTo("WILLFAIL") != 0);
     }
 
@@ -36,17 +31,18 @@ public class DataDrivenSampleTestCSVTestParameterTest extends OtherTestCase {
 
 Fine. But **WHERE** are the data for the test case?
 
-**1.** The **testprj.properties** file specifies what is the data delimiter in case of txt data files, and where to find the data files. Right now the delimiter is '%' and the path was set to find the data files next to the java classes:
+**1.** The **gepard.properties** file specifies what is the data delimiter in case of txt data files, and where to find the data files. Right now the delimiter is '%' and the path was set to find the data files next to the java classes:
 
 ```
 gepard.basefolder=.
 gepard.datadriven.pathbase=${gepard.basefolder}/src/main/java
 gepard.datadriven.columnsplitter=%
+gepard.datadriven.feeder.class=LabelBasedDataFeeder
 ```
 
 Do **NOT** change it.
 
-**2.** Gepard will search for &lt;classname&gt;.txt file next to the classfile. If txt file is not found, tries to search for a &lt;classname&gt;.csv file.</span>
+**2.** Gepard will search for &lt;classname&gt;.csv file next to the classfile. If csv file is not found, tries to search for a &lt;classname&gt;.txt file.</span>
 
 **This means you may use either TXT or CSV data files.**
 
@@ -84,7 +80,7 @@ Note: During TC development, it is suggested to set to run the TC only 1 time.
 
 Q: What to do if I want to run the Nth test only?
 
-A: in the data file, move the Nth data row to the top + set number of runs to 1 in testlist.txt
+A: In the data file, move the Nth data row to the top + set number of runs to 1 in testlist.txt
 
 Q: Is that all about Gepard's data driven capabilities?
 
