@@ -1,6 +1,6 @@
 **gepard.properties** file is stored usually in folder `src/main/resources`. Add all necessary (general, like the gepard.properties, and any other project specific properties) as arguments for Gepard. 
 
-When Gepard starts, it loads the properties file given as program arguments. See `build.gradle` how `gepard.properties` file is passed to Gepard.
+When Gepard starts, it loads the properties file given as program arguments. See `build.gradle` how `gepard.properties` file is passed to Gepard. In *gepard-examples* module you may see several property files used.
 
 There is no restriction on the properties defined in these files, except that they must not begin with „gepard” because this word is reserved for the framework’s own properties and ensure future extensibility.
 
@@ -9,7 +9,6 @@ Any property defined in a property file or the build script can be overridden wi
   `Environment` class.
 
 ## Main property names and meaning
-
 <table>
   <tbody>
     <tr>
@@ -79,11 +78,6 @@ ${gepard.test.resource.path}/testlist.txt
       <td colspan="1"> </td>
     </tr>
     <tr>
-      <td colspan="1">gepard.test.timeout</td>
-      <td colspan="1">Default Test Case execution timeout, in seconds.</td>
-      <td colspan="1">200</td>
-    </tr>
-    <tr>
       <td colspan="1">
 system-under-test.version
       </td>
@@ -101,8 +95,9 @@ There are other config parameters, those are not really important ones, and usua
 Three property file is in use to set up test environment related properties:
 ```
 default.properties
-selenium.properties
 environment.properties
+selenium.properties
+log4j.properties
 ```
 In `default.properties`, the main properties are:
 <table>
@@ -148,50 +143,4 @@ From the example above, the value of `env.LOCAL.browser` should be considered as
 
 In `selenium.properties` you may find basic selenium related properties, like identifying the host and port of the Selenium server. If you don't use Selenium for your tests, of course you don't need this file (if you remove this, don't forget to remove it from `gradle.build` file too).
 
-#### Test Inspector Subsystem (Obsolete, always the DummyFactory is in use)
-
-In any of these property file you have to specify a "test inspector" subsystem. It is worthy to collect test results in structures. The structure depends on the implementation of this subsystem. You have to assign to the _gepard.inspector.testfactory_ property the name of the subsystem that you would like to apply. For example:
-
-  `gepard.inspector.testfactory=com.epam.gepard.inspector.dummy.DummyFactory`
-   
-There are three subsystem implemented currently:
-
-<table>
-  <tbody>
-    <tr>
-      <td>
-        `com.epam.gepard.inspector.nulllog.NullFactory`
-      </td>
-      <td>It's a simply way to turn off this ability. This subsystem doesn't do anything.</td>
-    </tr>
-    <tr>
-      <td>
-        `com.epam.gepard.inspector.dummy.DummyFactory`
-      </td>
-      <td>It logs the test steps with the help of Log4J. When you are using it you have to specify some property values more. These are some usual Log4J setting, for example it looks like this:
-
-log4j.rootLogger=DEBUG,A1
-log4j.appender.A1.layout.ConversionPattern=%d{MMdd.HHmmss} %-5p %c - %m%n
-log4j.appender.A1.layout=org.apache.log4j.PatternLayout
-log4j.appender.A1=org.apache.log4j.RollingFileAppender
-log4j.appender.A1.File=gepard-run.log
-
-log4j.logger.DummyTestCase=ERROR
-
-      </td>
-    </tr>
-    <tr>
-      <td>
-        `com.epam.gepard.inspector.simplesql.SimpleFactory`
-      </td>
-      <td>It performs test logging in any SQL database. Before you are using it you have to initialize the database. You can do it with calling com.epam.gepard.inspector.simplesql.CreateDataBase and passing the schema of the database where you don't have to specify the extension of the name (it has to be .sql). You have to set up one more property file which contains the attributes of the database server. It has to be placed in the current directory. Its content look like this:
-
-        <pre>jdbc.drivers=com.mckoi.JDBCDriver
-jdbc.url=jdbc:mckoi://localhost/
-jdbc.username=test
-jdbc.password=test</pre>
-
-You have to place this property file in the current directory when you are applying this subsystem too.</td>
-    </tr>
-  </tbody>
-</table>
+In `log4j.properties` settings you may find for Lsf4j-Log4j logging tool, its modification is not necessary.
