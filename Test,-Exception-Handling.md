@@ -19,7 +19,7 @@ catch (Throwable t)  {
 Instead of it, use as many catch blocks as many exception type you would like to catch. Additionally: 
 
 *   **Avoid catching InterruptedException, ExecutionException or CancellationException**
-*   **Do not use any external object (like testCase) in any thread created by you after you receive any of InterruptedException, ExecutionException or CancellationException**
+*   **Do not use any external object (even if that seems to be accessible by using the GepardTestClass interface) in any thread created by you after you receive any of InterruptedException, ExecutionException or CancellationException**
 *   **The following exception handling is OK**
 
 a, if you would like to avoid the chain of "throws XXXXException" in the methods, like this:
@@ -27,15 +27,15 @@ a, if you would like to avoid the chain of "throws XXXXException" in the methods
 ```
 try {
     // whatever
-} catch (anexception e) {
-    throw new RuntimeException(e);
+} catch (AnException e) {
+    throw new SimpleGepardException("We have a problem: " + e.getMessage());
 }
 ```
 
 b, if you re-throw the same or another ex, like:
 
 ```
-catch (whateverex e) {
+catch (WhatEverEx e) {
     // whatever you would like to do, but if you have your own thread, do not use external objects, just thread internal ones
     // ...
     throw e;  // or throw new AnotherException(e)
@@ -51,20 +51,11 @@ The root cause of the problems is the incorrect handling of InterruptedException
 Let me show a bad example:
 ```
 } catch (InterruptedException e) {
-    testCase.logComment(e.getMessage());
+    logComment(e.getMessage());
 }
 ```
 
-InterruptedException may occur for example when timeout happens in Gepard. In the code above this event was simply ignored, and the test continues. Especially if you have your own thread in the test, it is not guaranteed, that the testCase or any of its inner object still exist/valid + the code shows that the thread did not stop, just continue, which is simply unacceptable.
-
-Let me show another bad example:
-```
-} catch (Exception e) {
-    testCase.logStackTrace("Exception", e);
-}
-```
-
-In this case nobody knows what kind of exception will arrive + in case of InterruptedException, the same problems those were mentioned above exist.
+InterruptedException may occur for example when timeout happens in Gepard. In the code above this event was simply ignored, and the test continues. Especially if you have your own thread in the test, it is not guaranteed, that the logComment method or any of its inner object still exist/valid + the code shows that the thread did not stop, just continue, which is simply unacceptable.
 
 So we kindly ask you to follow the listed rules above to avoid the possibility of undetermined status of Gepard and the test results.
 
