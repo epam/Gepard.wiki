@@ -19,3 +19,5 @@ Since then it is in use again, and the tool was updated with the following featu
 - API to crate additional data loaders (source of the data driven test is technically can be anything)
 
 In 2014, to move it to open source community, its build tool was replaced from ant to gradle, the tool itself was modularized (core package was separated from other packages). 
+
+In 2015, Gepard was reviewed and its JUnit V3 based core (that is in use for Gepard version 3.x) was replaced with JUnit V4 - that is in use since Gepard version V4.x. 
