@@ -178,7 +178,7 @@ Resource side:
 
 ## Test Data Feeders
 
-See more information on page: ["Test Data Feeders"]
+See more information on page: [Test Data Feeders](https://github.com/epam/Gepard/wiki/Test,-Data-Feeders)
 
 ## Numbering / Indexing
 *   It is recommended to use 0-based numbering at all places in the test code to avoid confusions. In Java, for example arrays and lists, the numbering starts with 0, however for xpath, it starts with 1. It's not very useful to combine these, so we support using the 0-based numbering at all places and make the adjustment where necessary.
