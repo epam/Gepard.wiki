@@ -1,9 +1,8 @@
 #### Test Class Name
 The Name format is a free text to describe the purpose of the TC in short format. ( Sample:  Basic Sign In )
 
-* Writing one Test Class per Test Case is the preferred and default approach. Implement more than one Test case in one Test Class only, if the TCs are designed to be used in this form.
+* Writing one Test Class per Test Case is the preferred and default approach. Implement more than one Test Case in one Test Class only, if the TCs are designed to be used in this form.
 * Give meaningful and descriptive names like LoginToApplicationTest, this is often similar to the title of the corresponding Test Case Set documentation. The best is to use the name of the implemented TC. (Sample: BasicSignInTest.java) Note: If you put more than one TC into a single class, you should find a descriptive name for it.
-* Class name should end with "Test" otherwise the RecursiveTestSuite will not find it (by using ListTestSuite, which is the default, you will not face with this problem)
 
 #### Mandatory @TestClass annotation for the Test Class
 - The form is `@TestClass(id = "TEST_SCRIPT_ID", name = "TEST_SCRIPT_NAME")`
@@ -22,7 +21,7 @@ Note: If you implement more than one TC into a single Test Class, then set this 
 
 #### Test Method names within the Test Class
 
-Start the name of your test method with _test_, otherwise the framework will not run it. This means that you can create as many methods as you like in a test class, allowing for separation of util methods from the test methods.
+Mark the method with JUnit @Test annotation, otherwise the framework (i.e. JUnit) will not run it. This means that you can create as many methods as you like in a test class, allowing for separation of util methods from the test methods.
 
 #### Constants
 
