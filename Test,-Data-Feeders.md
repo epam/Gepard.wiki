@@ -63,7 +63,10 @@ Signs must be placed among feeders. A feeder will be associated with a sign on i
 - '+': joins one row from the right hand feeder sequentially (in RANDOM case rows are shuffled before join) with the next row from the left hand feeder
 - 'x': multiplies the rows in the left hand feeder then applies '+'.
 
-Example for a complex LabelBasedDataFeeder usage: `[]+[feeders.ONE:3:LABEL1]x[feeders.TWO:::RANDOM]`
+Example for a complex LabelBasedDataFeeder usage (from gepard-examples module): 
+```
+com.epam.gepard.examples.core.datadriven.LabelBasedDataFeederTest,:[]+[feeders.ONE:3:LABEL1]x[feeders.TWO:::RANDOM]
+```
 
 **Data files:** Prefer to use CSV data files, where:
 - The first row is the header.
