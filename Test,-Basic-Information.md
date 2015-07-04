@@ -1,26 +1,27 @@
 ## Tested Application
-Effective test automation requires preparation of the tested applications (or components or services). For example in case of a tested Web application, the HTML content should provide suitable information to the test script writer. See "UI Code Convention for Web Applications"[this guideline] on how to make the web pages test friendly.
+Effective test automation requires preparation of the tested applications (or components or services). For example in case of a tested Web application, the HTML content should provide suitable information to the test script writer. See [UI Code Convention for Web Applications](https://github.com/epam/Gepard/wiki/Test,-UI-Code-Convention-for-Web-Applications) on how to make the web pages test friendly.
 
 ## Coding rules
-*   Test Automation code must follow the coding rules those are applied to the project itself.
-*   Test Automation code must follow the checkstlye rules which are similar the one applied the project, but with the following exceptions (if necessary).
+*   Test Automation code must follow the coding (including checkstlye) rules those are applied to the project itself.
 
   **Exceptions:**
 
-*   test Method names may contain '_' chars.
-*   the length of the methods in the Test classes is suggested to be limited to 50 lines (to get a warning)
-
-The usage of the supression.xml is allowed only when the fix of the checkstyle error needs huge code refactor!!!
+The usage of the supression.xml is allowed only when the fix of the checkstyle error needs huge code refactor. Even in this case use the following approach to turn off checkstyle:
+```
+//CHECKSTYLE.OFF
+code that intentionally violates a rule
+//CHECKSTYLE.ON
+```
 
 **Note:** Using `System.out.println` is prohibited! Use logComment/logStep/logEvent or do use Debug feature of the IDE :)
 
 ## General conventions
 
 *   Arrange the test classes in a package hierarchy if there are several of them. This allows you to specify better filter expressions, for example to run all tests which create preconditions, or all mail-related tests, etc.
-*   Before starting the implementation, be sure that you are able to perform the Test Case manually. Implement what you are doing manually, do not extend the test.
+*   Before starting the implementation, be sure that you are able to perform the Test Case manually (or can debug it).
 *   When a Test Case is modified (Requirement is changed or the Test Case is altered), existing Test Case Implementations may become unusable. (Modified TCs should be handled as brand new TCs -> check whether it can be implemented and implement it again).
 *   Commit/Submit your work frequently.
-*   **Never** commit anything into result folder
+*   **Never** commit anything into build/result folder
 *   **Never** commit log files
 
 ## Suggested Package Structure
@@ -65,11 +66,13 @@ Using `<package>.*` imports within your test case and your helpers is forbidden.
 
 ## Gepard Extension
 
-Every test case should be derived from:
+Every test case should implement the following interface:
 
-*   `com.epam.gepard.generic.CommonTestCase` 
+*   `com.epam.gepard.generic.GepardTestCase`
 
-It is suggested to create a dedicated base TestCase class for every type of test used (like, for WEB page/application (Selenium) test, for service test, BDD test, etc). See sample TestCase classes in examples package.
+All of the methods of this interface has default body, that means you don't need to overwrite/implement anything. See example implementations in **gepard-examples** module. 
+
+Note for Gepard V3.x: All test cases should extend `com.epam.gepard.generic.CommonTestCase` class. This is not applicable for Gepard V4.x.
 
 ## Naming Conventions
 
@@ -82,7 +85,7 @@ There are two types of methods for checking if the actual result is what we expe
 
 *   verify methods - compares actual and expected result, if it is false the test case becomes failed, but continues with the next statement anyways.
 
-Note: Never use assertXXX(check) methods, because this will not give info about the problem, just the TC fails. Always use the assertXXX(errortext, check) methods, where the problem should be described in the errortext field.
+Note: Never use assertXXX(check) methods, because this will not give info about the problem, just the TC fails. Always use the assertXXX(errorText, check) methods, where the problem should be described in the errorText field.
 
 ## Comments
 
@@ -90,13 +93,12 @@ Note: Never use assertXXX(check) methods, because this will not give info about 
 
 Besides others framework provides to methods to be called in case of generating comments into the test execution report:
 
-  **Logging must be done through the logger object retrieved from the test case with getLogger()**.
+  **Logging must be done through the GepardTestClass interface.**.
 
 *   _logComment("Comment")_ if someone would like to add a comment line into the report.
 *   _logComment("Comment", "Description")_ Also comments, but in the HTML report under the description link, your given description will be shown.
 *   _logStep("Step description")_ if a normal step or verification point is coming in the test code.
-*   _logEvent("Comment", boolean)_ if you want to log something important, a milestone in your test. **Note:** If you use it with boolean value **false** than its a normal logComment. With boolean value **true** it takes a screen shot! Screen shot is expensive! Use it carefully, if you take much screen shot, log will grow large very fast and will also increase the run time of your tests! Although it is very useful to have screen shots in some cases, so use them wisely.
-*   _logStackTrace("Comment", Throwable)_ logs a caught exception: with the given comment on the console, plus the exception stack trace in the HTML report.
+*   _logEvent("Comment")_ if you want to log something important, a milestone in your test.
 *   _logWarning()_ logs a comment to the report with purple color.
 
 Please call the logStep prior to the assertion or step to be done, like:
@@ -108,63 +110,35 @@ openUrl(url);
 
 #### In-line comments
 Please write as many in-line comments as possible especially in a handler class. It is extremely important when you or the colleague the code is handed over is trying to understand your code any time in future.
-The percentage of comments compared to the LOC should be minimum 40%.
+The recommended percentage of comments compared to the LOC is minimum 40%.
 
 ## JavaDoc
 
 #### Class
-Write JavaDoc comment to each and every test or handler/util classes with the following format:
-
-```
-/**
- * This class contain XXXX test cases to test YYY functionality.
- *
- * Browsers: any/ or only this and this browser(s)
- * PoS: all/ or only this and this PoS*(s).
- *
- * @author XY
- */
-```
-
-The author tag has high importance as this person is the responsible for that specific class.
+Write JavaDoc comment to each and every test or handler/util classes.
+The author tag has high importance as that person is the responsible for that specific class.
 
 #### Method
 
-Create a JavaDoc with throws, parameter description, short summary of the method. In case of a test case include the test steps. A sample JavaDoc is the following:
-
-```
-/**
- * This method is implementing XYZ feature regression test case id XYZ001
- * 
- * 1.  ST - Do this and that.
- * 2.  ST - Do that.
- * 3.  VP - Verify that.
- * 4.  ST - Do this.
- * 5.  ST - Repeat the following steps until ...
- * 6.  VP - Verify that.
- *
- * @param x for x
- * @throws XYException if the passed parameter is ...
- */
-```
-
+Create a JavaDoc with throws, parameter description, short summary of the method.
 Use HTML coding conventions in order to add special style into your JavaDoc documentation.
 
   [Oracle recommendation on JavaDoc writing](http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#examples)
 
 #### Private methods
-It may happen that checkstyle does not require to write javadoc to your private methods, but people does. If you write a test and put some common logic to a private method, you must write javadoc and explain the logic there. So if someone in the future have to refactor your code, it will be clear for him/her what is exactly the purpose and structure of that method.
+It may happen that checkstyle does not require to write JavaDoc to your private methods, but people does. If you write a test and put some common logic to a private method, you must write JavaDoc and explain the logic there. So if someone in the future have to refactor your code, it will be clear for him/her what is exactly the purpose and structure of that method.
 
 ## Test Classes
 *   Test classes should be annotated with the @TestClass annotation. 'id' and 'name' parameters are mandatory.
-*   The only mandatory thing what a TestClass should hold, is a test method. Note that such test method may be hidden in any ancestor Test Class.
+*   The only mandatory thing what a TestClass should hold, is a test method (annotated with @Test). Note that such test method may be hidden in any ancestor Test Class.
 
 Example:
 ```
 @TestClass(id = "TEST_PRODUCT_TC", name = "Example to Test X Feature")
-public class ExampleTest extends CommonTestCase {
+public class ExampleTest implements GepardTestClass {
 
-    public void testExample() {
+    @Test
+    public void example() {
     }  
 ```
 
@@ -173,27 +147,23 @@ TestClass annotation parameters:
 *   id - holds a unique identifier for the test.
 *   name - hold a short description about the test.
 
-Test method name should start with 'test', or should be annotated with @org.junit.Test annotation.
-
 ## Test Parameters
 
 Java side:
 *   Test parameters should be defined as private fields.
-*   Test parameter fields should be annotated with @TestParam.
-*   Test parameter fields will be loaded by Gepard from the test parameter matrix. Each field will get a value from the equally named matrix column.
-*   If the test parameter have different name then the matrix column, then you can use @TestParam's optional parameter: 'id' to define the column.
-*   Test parameter's class will be guessed by Gepard and values will be injected via reflection. If a test parameter class is a Collection with multiple values, you can define the separator where the values will be split in @TestParam's separator parameter.
+*   Test parameters may be initialized by using getDataDrivenTestParameter(by) method, where by can be integer (Nth column, starting from 0), or String (specifying the name of the column).
 
 ```
 package example;
 
-@TestClass(id = "TEST_PRODUCT_TC", name = "Example Test for CommonTestCase")
-public class ExampleTest extends CommonTestCase {
+@TestClass(id = "TEST_PRODUCT_TC", name = "Example Data Driven Test")
+public class ExampleTest implements GepardTestClass {
 
-    @TestParam private String first;
-    @TestParam private String second;
-    @TestParam private String third;
+    private String first = getDataDrivenTestParameter(0);
+    private String second = getDataDrivenTestParameter(0);
+    private String third = getDataDrivenTestParameter(0);
 
+    @Test
     public void test1() {
     }
 
@@ -202,10 +172,7 @@ public class ExampleTest extends CommonTestCase {
 
 Resource side:
 
-*   We use Gepard's labeled relational feeder approach to load test data.
-*   Gepard uses txt files to define a list of tests to be executed and data files to use for the tests. The default test list file is testlist.txt.
-*   Every resource file must be placed in the resources folder.
-
+*   Gepard uses txt files to define a list of tests to be executed and data files to use for the tests. The default test list file is **testlist.txt**.
 *   The .csv (or .txt which is not preferred) file on the same path and with the same name as the test class is the default data feeder for the test.
 *   In testlist.txt: [fully.qualified.name](http://fully.qualified.name).of.the.TestClass,[feeder]
 
@@ -242,33 +209,6 @@ public static void doSomething() throws MyException {
 ```
 
 This will raise and exception at the test method and the test result will be failure indicating that the test could not be performed.
-If the handler is used in the _beforeClass_ method, like creating a database connection for all the tests we should do the followings:
-
-*   If all the test methods are using this handler/resource as a mandatory element or prerequisite then we should not handle the exception, therefore none of the test cases will be executed, but we should add a comment into the log. Your code should look like this:
-
-```
-//do something
-logComment("Check for resource X");
-staticHandler.doSomething();
-//do something else
-```
-
-*   If some test methods are not using this handler/resource, we should catch the exception and use a boolean flag as the first statement in those test methods where this handler/resource is mandatory. If this flag shows that the handler is unavailable or faulty we should force-fail the test. Beforeclass should look like this:
-
-```
-//do something
-try {
-    doSomething();
-} catch (MyException e) {
-    sgAvailable = false; //declared outside this method
-}
-```
-
-And your test method should look like:
-
-```
-if (!sgAvailable) { fail("The required resource is unavailable"); }
-```
 
 #### Calling handlers
 
@@ -320,17 +260,3 @@ As the package structure shows we would like to follow the model, view, controll
 ## Simplicity in test classes
 
 The test cases should be as simple as possible containing only logComment, logStep log calls, comment lines and helper or controller method calls. Try to move all logic to handlers or controllers as test cases should look like keyword driven code lines.
-
-## Selenium techniques
-
-#### Handling page load and timeout
-
-When opening a page with **open**, there is an implicit waitForPageToLoad() call. That means using this function doesn't require an explicit call for waitForPageToLoad(). In fact if you explicitly wait for the page load won't affect anything timeout related. The implicit wait have a default timeout ("30000"), so the explicit waitForPageToLoad("60000") won't help if the page is not loaded within 30 seconds. The only solution, if you override this default timeout with the setTimeout() function.
-
-```
-selenium.setTimeout("60000");
-selenium.open("http://www.testpage.com");
-```
-Note that setting the timeout will set it "globally" for the actual selenium object.
-
- 
