@@ -48,8 +48,6 @@ Just get it, unzip it somewhere, and execute `gradlew.bat run` (or ./gradlew r
 
 After calling the **clean** target, you may even check into your repository, as starting point of your test project. 
 
-**Have fun!**
-
 #### How to configure a test project
 
 First of all, you need to change the `settings.gradle` and set the gradle project name properly.
@@ -64,7 +62,9 @@ There are two main configuration file for Gepard:
 -  **testlist.txt** file, see details here: [Gepard Configuration - testlist.txt](https://github.com/epam/Gepard/wiki/Test,-Configuration,-testlist.txt)
 
 #### Writing Tests
-The first thing is to get familiar with how to write [basic tests](https://github.com/epam/Gepard/wiki/Test,-How-to-Write-a-Test-Case-Set-=-Test-Class%3F), and later, get familiar on how to write [data driven tests](https://github.com/epam/Gepard/wiki/Test,-Creating-and-Using-Data-Driven-Tests).
+The first thing is to get familiar with 
+**[how to write basic tests](https://github.com/epam/Gepard/wiki/Test,-How-to-Write-a-Test-Case-Set-=-Test-Class%3F)**, and later, get familiar with
+**[how to write data driven tests](https://github.com/epam/Gepard/wiki/Test,-Creating-and-Using-Data-Driven-Tests)**.
 
 It is also recommended to get familiar with:
 - [The suggested Naming Conventions](https://github.com/epam/Gepard/wiki/Test,-Naming-Convention)
@@ -73,6 +73,8 @@ It is also recommended to get familiar with:
 - [Timeouts in Gepard](https://github.com/epam/Gepard/wiki/Test,-Timeout-Handling)
 - [How to set-up a CI environment and run the tests in such environment](https://github.com/epam/Gepard/wiki/Test,-Setting-up-CI)
 - [How HTML test reports can be customized (for experts only!)](https://github.com/epam/Gepard/wiki/Test,-Customizing-HTML-reports)
+
+**Have fun!**
 
 #### Example Tests
 
