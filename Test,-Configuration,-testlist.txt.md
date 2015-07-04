@@ -22,6 +22,7 @@ Where:
 - _blockerstring_ - used to manage parallel execution of the test class, see more information below
 
 **Note:** Empty rows and rows started with "#" are ignored.
+
 **Note 2:** In old version of Gepard (V3.x), testlist row format was `packagename.classname[,[classdatafeeder][,[classleveltimeoutinsec][,blockerstring]]]`, where the _classleveltimeoutinsec_ specified a timeout on class level. For new version of Gepard (>=V4.0), this is not necessary, because JUnit timeout handling become available.
 
 **Example (from gepard-examples package):**
