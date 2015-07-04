@@ -10,7 +10,6 @@ Gepard has several modules, the main modules are:
 - gepard-examples - contains several sample test cases
 
 **gepard-core supports:**
-- POP3 messaging to distribute the test summary reports immediately after execution
 - powerfull logging facility
 - multi-threaded test execution
 - multi-dimensional data-driven tests
@@ -18,22 +17,24 @@ Gepard has several modules, the main modules are:
 - generates the necessary config file to re-run failed test cases - if necessary
 - gradle support for compiling and running tests
 - generates sophisticated test report in html, xml, csv and plain text format
-- easily can be intergated to any CI/CT/CD environments
+- easily can be integrated to any CI/CT/CD environments
 
 **gepard-examples supports:**
-- example test cases those can be executed out of the box
+- example test cases those can be executed out of the box, includes examples for modules those are under construction too
 
 Modules under construction:
 *   **gepard-gherkin-jbehave** and **gepard-gherkin-cucumber** modules:
     *   These modules are under heavy construction, but both of the usable already - The aim is to provide extension module to Gepard and offer to use functional tests and BDD tests in the same framework. Both JBehave and Cucumber modules can be used in experimental mode already. 
 *   **gepard-selenium** module:
     *   This module is under construction, but usable already. The aim is to provide extension module to Gepard that integrates Selenium (WebDriver).
+*   **gepard-rest** module (since V4.x):
+    *   This module is under construction, but usable already. The aim is to provide extension module to Gepard that is used for REST API test. Also includes support for JIRA connection.
 *   gepard-android module:
     *   This module is under construction - cannot be used. The aim is to provide extension module to Gepard that integrates Appium framework.
 
 #### Requirements
 
-Gepard requires Java Jdk 1.7 properly installed - nothing else. The tool is platform independent - as Java is. Executed on several Windows, Linux, and even on Sun Solaris.
+Gepard requires Java Jdk 1.8 properly installed - nothing else. The tool is platform independent - as Java is. Executed on several Windows, Linux, and even on Sun Solaris.
 
 #### Library dependencies
 
@@ -45,7 +46,7 @@ Gepard has a `gepard-project-template.zip` that contains a minimum runnable fold
 
 Just get it, unzip it somewhere, and execute `gradlew.bat run` (or ./gradlew run on Linux) to execute the single built-in script initially. After the successful run, you may open the results in folder `build/gepard-result`, opening `index.html` in `html` folder is recommended.
 
-After calling the **clean** target, you may even check into your repository, as starting point of your project. 
+After calling the **clean** target, you may even check into your repository, as starting point of your test project. 
 
 **Have fun!**
 
