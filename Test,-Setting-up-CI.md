@@ -7,7 +7,7 @@ It is recommended to create testlists to be used for different purposes, like
 ## Setting up Jenkins to execute tests
 It is recommended to create jobs for every separated testlist.
 
-The suggested commends when you execute a testlist is the following (on Linux):
+The suggested commands when you execute a testlist is the following (on Linux, see _sendmail.gradle_ file in gepard-examples module):
 
 ```
 # this is necessary only if execute right is not-yet available
