@@ -23,7 +23,8 @@ Gepard has several modules, the main modules are:
 - example test cases those can be executed out of the box, includes examples for modules those are under construction too
 
 Modules under construction:
-*   **gepard-gherkin-jbehave** and **gepard-gherkin-cucumber** modules:
+*   **gepard-gherkin-jbehave** and 
+*   **gepard-gherkin-cucumber** modules:
     *   These modules are under heavy construction, but both of the usable already - The aim is to provide extension module to Gepard and offer to use functional tests and BDD tests in the same framework. Both JBehave and Cucumber modules can be used in experimental mode already. 
 *   **gepard-selenium** module:
     *   This module is under construction, but usable already. The aim is to provide extension module to Gepard that integrates Selenium (WebDriver).
@@ -63,8 +64,8 @@ There are two main configuration file for Gepard:
 
 #### Writing Tests
 The first thing is to get familiar with 
-**[how to write basic tests](https://github.com/epam/Gepard/wiki/Test,-How-to-Write-a-Test-Case-Set-=-Test-Class%3F)**, and later, get familiar with
-**[how to write data driven tests](https://github.com/epam/Gepard/wiki/Test,-Creating-and-Using-Data-Driven-Tests)**.
+*   **[How to write basic tests](https://github.com/epam/Gepard/wiki/Test,-How-to-Write-a-Test-Case-Set-=-Test-Class%3F)**, and later, get familiar with
+*   **[How to write data driven tests](https://github.com/epam/Gepard/wiki/Test,-Creating-and-Using-Data-Driven-Tests)**.
 
 It is also recommended to get familiar with:
 - [The suggested Naming Conventions](https://github.com/epam/Gepard/wiki/Test,-Naming-Convention)
