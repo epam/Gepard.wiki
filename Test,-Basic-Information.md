@@ -160,8 +160,8 @@ package example;
 public class ExampleTest implements GepardTestClass {
 
     private String first = getDataDrivenTestParameter(0);
-    private String second = getDataDrivenTestParameter(0);
-    private String third = getDataDrivenTestParameter(0);
+    private String second = getDataDrivenTestParameter(1);
+    private String third = getDataDrivenTestParameter(2);
 
     @Test
     public void test1() {
