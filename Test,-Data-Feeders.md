@@ -5,13 +5,32 @@ This feeder loads the data from the TXT and CSV data files, and use the first N 
 
 This is the most common usage of the feeders. Because of this, its parameter (int) can be used in the testlist file without specifying the feeder class, i.e. this is the default feeder for "int" type parameters.
 
+Example 1, use SimpleMultiplierDataFeeder as default filer for integer parameters:
+```
+com.epam.gepard.examples.core.basic.SampleAfterBeforeTest,9
+```
+Example 2, use SimpleMultiplierDataFeeder as default filer for integer parameters:
+```
+com.epam.gepard.examples.core.datadriven.DataDrivenSampleTestCSV,SimpleMultiplierDataFeeder:11
+```
+
 #### SingleRowSelectorDataFeeder
 Select the Nth row only, from an existing array. The First row is 1.
- This does not add new parameters, just reduces it to a single row, therefore parent feeder in the feeder chain is a must.
- 
+This does not add new parameters, just reduces it to a single row, therefore parent feeder in the feeder chain is a must.
+
+Example, select the 2rd row from the set of tests that contains 11 executions originally:
+```
+com.epam.gepard.examples.core.datadriven.DataDrivenSampleTest,SimpleMultiplierDataFeeder:11@SingleRowSelectorDataFeeder:2
+```
+
 #### BruteMultiplierDataFeeder
 
 This feeder executes the input class several times, do nothing else. Be aware that ads " - #n" to the end of the first parameter, to identify the multiplication of the class.
+
+Example, original test that was executed 11 times, was multiplied by 5 (resulting in 55 test class execution):
+```
+com.epam.gepard.examples.core.datadriven.DataDrivenSampleTestCSVB,SimpleMultiplierDataFeeder:11@BruteMultiplierDataFeeder:5
+```
 
 #### Label Based Data Feeder
 
@@ -51,7 +70,7 @@ Example for a complex LabelBasedDataFeeder usage: `[]+[feeders.ONE:3:LABEL1]x[fe
 - Header's 1. column must be 'LABEL'
 - CSV must contain at least a LABEL and a value column.
 - You can insert an optional 'DESCRIPTION' column anywhere after 'LABEL'. Mixing multiple feeders will have a name generation mixing these columns.
-- Other header column names should reflect test parameter variable names from the test script. E.g. "userName" column for a @TestParam String "userName" variable. Otherwise the variable should be binded to a column with the TestParam's id parameter, like: @TestParam(id = "USERNAME") String userName, if the column name is "USERNAME".
+- Other header column names should reflect test parameter variable names from the test script. E.g. value of "userName" column can be accessed by calling `getDataDrivenTestParameter("userName")` method. 
 Any other row can be commented with '//' or '#' on the beginning of the line.
 All other non commented rows are data rows. Cell values should be quoted ("value1") and separated with commas ("value1","value2").
 
