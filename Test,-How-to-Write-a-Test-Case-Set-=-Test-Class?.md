@@ -94,7 +94,7 @@ gepard.datadriven.feeder.class=LabelBasedDataFeeder
 
 Gepard will search for **<classname>.CVS** file first, then **<classname>.TXT** file, and loads as many rows as many times the test class should be executed, 4 in our case.
 
-  **2.** In the **given file** (see above), put the parameters, one row for a Test Case Set (class) run. 
+  **3.** In the **given file** (see above), put the parameters, one row for a Test Case Set (class) run. 
 
     The sample file content below can be used to run the Test Case 4 times, and for every run 3 parameters are used.
     Note: Do not forget, that (regardless if it is a CSV or TXT file,) the first parameter row is used to name the parameters.
