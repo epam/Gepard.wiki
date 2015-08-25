@@ -26,7 +26,7 @@ Gradle is used as build tool.
 *   Installed [git](http://git-scm.com/downloads)
 *   Optional for git: TortoiseGit
 
-#### Gardle setup
+#### Gradle setup
 
 *   No need to setup, use: "gradlew.bat" in Windows or "./gradlew" in Unix/Linux.
 *   You may run gradle tasks immediately.
